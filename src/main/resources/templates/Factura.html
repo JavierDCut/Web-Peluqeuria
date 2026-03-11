@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>MrInformático - Factura</title>
+
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático - Factura</h2>
+
+<div class="usuario_info">
+<span th:text="${#authentication.name}"></span>
+</div>
+
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img th:src="@{/img/logoblanco.png}" alt="Logo">
+</div>
+
+<nav>
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas">🛒 Productos</a>
+<a href="/clientes">👥 Clientes</a>
+<a href="/servicioTecnico">🔧 Servicio Técnico</a>
+<a href="/stock">📦 Stock</a>
+<a href="/facturas" class="active">📄 Facturas</a>
+<a href="/pedidos">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+</nav>
+
+</aside>
+
+<main>
+
+<a th:href="@{/facturas}" class="volver">
+← Volver
+</a>
+
+<h1>Factura</h1>
+
+<div class="tarjeta">
+
+<h3>Información de la factura</h3>
+
+<p><b>ID:</b>
+<span th:text="${factura.id}"></span>
+</p>
+
+<p><b>Fecha:</b>
+<span th:text="${#temporals.format(factura.fecha,'dd/MM/yyyy - HH:mm')}"></span>
+</p>
+
+<p><b>Total:</b>
+<span th:text="${factura.total}"></span> €
+</p>
+
+<p>
+<b>Origen:</b>
+<span th:text="${factura.pedido != null ? 'Pedido' : 'Servicio técnico'}"></span>
+</p>
+
+</div>
+
+<div class="tarjeta">
+
+<h3>Cliente</h3>
+
+<p><b>Nombre:</b>
+<span th:text="${factura.cliente != null ? factura.cliente.nombre : 'Sin cliente'}"></span>
+</p>
+
+<p><b>Email:</b>
+<span th:text="${factura.cliente !=null ? factura.cliente.email : ''}"></span>
+</p>
+
+<p><b>Teléfono:</b>
+<span th:text="${factura.cliente !=null ?factura.cliente.telefono : ''}"></span>
+</p>
+
+</div>
+
+
+<!-- PRODUCTOS SI ES PEDIDO -->
+
+<div class="tarjeta" th:if="${factura.pedido != null}">
+
+<h3>Productos del pedido</h3>
+
+<table>
+
+<thead>
+<tr>
+<th>Producto</th>
+<th>Cantidad</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr th:each="p : ${factura.pedido.productos}">
+<td th:text="${p.producto.nombre}"></td>
+<td th:text="${p.cantidad}"></td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- SERVICIO TECNICO -->
+
+<div class="tarjeta" th:if="${factura.servicio != null}">
+
+<h3>Servicio técnico</h3>
+
+<p>
+<b>Dispositivo:</b>
+<span th:text="${factura.servicio.dispositivo}"></span>
+</p>
+
+<p>
+<b>Problema:</b>
+<span th:text="${factura.servicio.problema}"></span>
+</p>
+
+<p>
+<b>Estado:</b>
+<span th:text="${factura.servicio.estado}"></span>
+</p>
+
+<p>
+<b>Fecha recepción:</b>
+<span th:text="${#temporals.format(factura.servicio.fecha,'dd/MM/yyyy')}"></span>
+</p>
+
+</div>
+
+</main>
+
+</div>
+
+<script>
+lucide.createIcons();
+</script>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MrInformático - Registro</title>
+
+<link rel="stylesheet" th:href="@{/css/header.css}">
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+</head>
+
+<body id="body_login">
+
+<div class="login_contenedor">
+
+<div class="logo">
+<img th:src="@{/img/logoblanco.png}" alt="Logo">
+</div>
+
+<h1>MrInformático</h1>
+
+<form method="post" th:object="${usuario}" th:action="@{/register}">
+
+<div class="form_contenedor">
+<label>Introduce el nombre de usuario</label>
+<input type="text" th:field="*{username}" required>
+</div>
+
+<div class="form_contenedor">
+<label>Introduce la contraseña</label>
+<input type="password" th:field="*{password}" required>
+</div>
+
+<button type="submit" class="btn_login">Registrar usuario</button>
+
+</form>
+
+<a th:href="@{/login}" class="registrarse_link">Volver al login</a>
+
+</div>
+
+</body>
+</html>

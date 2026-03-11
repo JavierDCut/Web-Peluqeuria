@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MrInformático - Clientes</title>
+
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático - Clientes</h2>
+<div class="usuario_info">
+ <span th:text="${#authentication.name}"></span>
+</div>
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img src="/img/logoblanco.png" alt="Logo">
+</div>
+
+<nav>
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas">🛒 Productos</a>
+<a href="/clientes" class="active">👥 Clientes</a>
+<a href="/servicioTecnico">🔧 Servicio Técnico</a>
+<a href="/stock">📦 Stock</a>
+<a href="/facturas">📄 Facturas</a>
+<a href="/pedidos">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+</nav>
+
+</aside>
+
+<main>
+
+<h1>Clientes</h1>
+<button class="nueva" onclick="nuevoCliente()">
+➕ Nuevo cliente
+</button>
+
+<p>Lista de clientes registrados</p>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Email</th>
+<th>Teléfono</th>
+<th>Eliminar</th>
+</tr>
+</thead>
+
+<tbody id="tablaClientes">
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+lucide.createIcons();
+fetch("/api/clientes")
+.then(response => response.json())
+.then(data => {
+
+const tabla = document.getElementById("tablaClientes");
+
+data.forEach(cliente => {
+
+const fila = `
+<tr>
+<td>${cliente.id}</td>
+<td>${cliente.nombre}</td>
+<td>${cliente.email}</td>
+<td>${cliente.telefono}</td>
+<td>
+<button class="btn_eliminar" onclick="eliminarCliente(${cliente.id})">
+🗑
+</button>
+</td>
+</tr>
+`;
+
+tabla.innerHTML += fila;
+
+});
+
+});
+function nuevoCliente(){
+window.location.href="/nuevoCliente";
+}
+let clienteEliminar = null;
+
+function eliminarCliente(id){
+
+clienteEliminar = id;
+
+document
+.getElementById("confirmEliminarCliente")
+.classList.add("mostrar");
+
+}
+
+function cerrarConfirmCliente(){
+
+document
+.getElementById("confirmEliminarCliente")
+.classList.remove("mostrar");
+
+}
+
+function confirmarEliminarCliente(){
+
+fetch("/api/clientes/"+clienteEliminar,{
+method:"DELETE"
+})
+.then(()=>{
+location.reload();
+});
+
+}
+</script>
+<div id="confirmEliminarCliente" class="modal_confirm">
+
+<div class="modal_contenido">
+
+<span class="cerrar_modal" onclick="cerrarConfirmCliente()">✖</span>
+
+<h3>⚠ Eliminar cliente</h3>
+
+<p>¿Eliminar este cliente?</p>
+
+<div class="botones_confirm">
+
+<button class="btn_cancelar" onclick="cerrarConfirmCliente()">
+Cancelar
+</button>
+
+<button class="btn_eliminar" onclick="confirmarEliminarCliente()">
+Eliminar
+</button>
+
+</div>
+
+</div>
+
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

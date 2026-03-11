@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MrInformático - Facturas</title>
+
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático - Facturas</h2>
+<div class="usuario_info">
+ <span th:text="${#authentication.name}"></span>
+</div>
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img src="/img/logoblanco.png" alt="Logo">
+</div>
+
+<nav>
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas" >🛒 Productos</a>
+<a href="/clientes" >👥 Clientes</a>
+<a href="/servicioTecnico" >🔧 Servicio Técnico</a>
+<a href="/stock">📦 Stock</a>
+<a href="/facturas" class="active">📄 Facturas</a>
+<a href="/pedidos">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+</nav>
+
+</aside>
+
+<main>
+
+<h1>Facturas</h1>
+
+<p>Facturas generadas</p>
+
+<table>
+
+<thead>
+<tr>
+
+<th>Cliente</th>
+<th>Pedido</th>
+<th>Fecha</th>
+<th>Total</th>
+<th>Accion</th>
+</tr>
+</thead>
+
+<tbody id="tablaFacturas">
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+
+lucide.createIcons();
+
+fetch("/api/facturas")
+.then(response => response.json())
+.then(data => {
+
+const tabla = document.getElementById("tablaFacturas");
+
+data.forEach(factura => {
+
+const fila = `
+<tr>
+
+<td>${factura.cliente ? factura.cliente.nombre : "Sin cliente"}</td>
+
+<td>
+${factura.pedido 
+    ? "📦 Pedido #" + factura.pedido.id 
+    : "🔧 Servicio técnico"}
+</td>
+
+<td>${factura.fecha ? new Date(factura.fecha).toLocaleDateString() : ""}</td>
+
+<td>${factura.total ? factura.total + " €" : "0 €"}</td>
+<td>
+<button onclick="verFactura(${factura.id})" class="nueva">
+📄 Ver factura
+</button>
+</td>
+
+</tr>
+`;
+
+tabla.innerHTML += fila;
+
+});
+
+});
+function verFactura(id){
+
+window.location.href="/factura/"+id;
+
+}
+</script>
+
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

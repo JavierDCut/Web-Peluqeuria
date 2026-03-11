@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MrInformático - Stock</title>
+
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático - Stock</h2>
+<div class="usuario_info">
+ <span th:text="${#authentication.name}"></span>
+</div>
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img src="/img/logoblanco.png" alt="Logo">
+</div>
+
+<nav>
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas" >🛒 Productos</a>
+<a href="/clientes" >👥 Clientes</a>
+<a href="/servicioTecnico" >🔧 Servicio Técnico</a>
+<a href="/stock" class="active">📦 Stock</a>
+<a href="/facturas">📄 Facturas</a>
+<a href="/pedidos">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+</nav>
+
+</aside>
+
+<main>
+
+<h1>Stock</h1>
+
+<p>Artículos disponibles en el almacén</p>
+
+<table>
+
+<thead>
+<tr>
+<th>Producto</th>
+<th>Precio</th>
+<th>Stock</th>
+<th>Acción</th>
+</tr>
+</thead>
+
+<tbody id="tablaStock">
+
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+lucide.createIcons();
+
+
+fetch("/api/ventas")
+.then(response => response.json())
+.then(data => {
+
+const tabla = document.getElementById("tablaStock");
+
+data.forEach(producto => {
+
+const fila = `
+<tr>
+<td>${producto.nombre}</td>
+<td>${producto.precio} €</td>
+<td class="stock ${colorStock(producto.stock)}">
+${producto.stock}
+</td>
+<td>
+<button onclick="abrirCompra(${producto.id},'${producto.nombre}')" class="btn_mayor">
+➕ Añadir al almacen
+</button>
+</td>
+</tr>
+`;
+
+tabla.innerHTML += fila;
+
+});
+
+});
+
+function comprarMayor(id){
+
+let cantidad = prompt("¿Cuántas unidades quieres añadir al stock?");
+
+if(!cantidad) return;
+
+fetch("/api/ventas/"+id+"/stock",{
+
+method:"PUT",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify({
+cantidad: cantidad
+})
+
+})
+.then(()=> location.reload());
+
+}
+let productoSeleccionado = null;
+
+function abrirCompra(id,nombre){
+
+productoSeleccionado = id;
+
+document.getElementById("productoNombre").innerText = nombre;
+
+document.getElementById("modalStock").classList.add("mostrar");
+
+}
+
+function cerrarModal(){
+
+document.getElementById("modalStock").classList.remove("mostrar");
+
+}
+
+function confirmarCompra(){
+
+let cantidad = document.getElementById("cantidadStock").value;
+
+if(!cantidad) return;
+
+fetch("/api/ventas/"+productoSeleccionado+"/stock",{
+
+method:"PUT",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify({
+cantidad: cantidad
+})
+
+})
+.then(()=> location.reload());
+
+}
+function colorStock(stock){
+
+if(stock == 0){
+return "stock_rojo";
+}
+
+if(stock <= 3){
+return "stock_naranja";
+}
+
+return "stock_verde";
+
+}
+</script>
+<div id="modalStock" class="modal_stock">
+
+<div class="modal_contenido">
+
+<h3>📦 Reponer stock</h3>
+
+<p id="productoNombre"></p>
+
+<input type="number" id="cantidadStock" placeholder="Cantidad a añadir">
+
+<div class="modal_botones">
+<button onclick="confirmarCompra()" class="btn_confirmar">Añadir stock</button>
+<button onclick="cerrarModal()" class="btn_cancelar">Cancelar</button>
+</div>
+
+</div>
+
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

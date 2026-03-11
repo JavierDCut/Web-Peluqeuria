@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MrInformático - Carrito</title>
+
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático - Carrito</h2>
+</header>
+
+<main>
+
+<h1>Carrito</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Producto</th>
+<th>Precio</th>
+<th>Eliminar</th>
+</tr>
+</thead>
+
+<tbody id="tablaCarrito">
+</tbody>
+
+</table>
+
+<br>
+<div class="form_grupo">
+
+<label>Cliente</label>
+
+<select id="clienteSelect">
+<option value="">Seleccionar cliente</option>
+</select>
+
+</div>
+<button onclick="crearPedido()" class="nueva">Crear pedido</button>
+<a th:href="@{/ventas}" class="volver">← Volver a productos </a>
+
+</main>
+
+<script>
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+const tabla = document.getElementById("tablaCarrito");
+
+carrito.forEach(p => {
+
+const fila = `
+<tr>
+<td>${p.id}</td>
+<td>${p.nombre}</td>
+<td>${p.precio} €</td>
+</tr>
+`;
+
+tabla.innerHTML += fila;
+
+});
+function crearPedido(){
+
+const clienteId = document.getElementById("clienteSelect").value;
+
+if(!clienteId){
+alert("Selecciona un cliente");
+return;
+}
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+fetch("/api/pedidos/crear",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+
+body: JSON.stringify({
+clienteId: clienteId,
+productos: carrito
+})
+
+})
+.then(response => response.json())
+.then(data => {
+
+localStorage.removeItem("carrito");
+
+window.location.href="/pedidos";
+
+})
+.catch(error => console.error(error));
+
+}
+
+function cargarCarrito(){
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+const tabla = document.getElementById("tablaCarrito");
+
+tabla.innerHTML = "";
+
+carrito.forEach((producto,index)=>{
+
+const fila = `
+<tr>
+<td>${producto.nombre}</td>
+<td>${producto.precio} €</td>
+<td>
+<button onclick="eliminarProducto(${index})">
+❌
+</button>
+</td>
+</tr>
+`;
+
+tabla.innerHTML += fila;
+
+});
+
+}
+function eliminarProducto(index){
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+carrito.splice(index,1);
+
+localStorage.setItem("carrito", JSON.stringify(carrito));
+
+cargarCarrito();
+actualizarContadorCarrito();
+
+}
+document.addEventListener("DOMContentLoaded", cargarCarrito);
+fetch("/api/clientes")
+.then(response => response.json())
+.then(clientes => {
+
+const select = document.getElementById("clienteSelect");
+
+clientes.forEach(cliente => {
+
+const option = document.createElement("option");
+
+option.value = cliente.id;
+option.textContent = cliente.nombre;
+
+select.appendChild(option);
+
+});
+
+})
+.catch(error => console.error("Error cargando clientes:", error));
+</script>
+
+</body>
+</html>

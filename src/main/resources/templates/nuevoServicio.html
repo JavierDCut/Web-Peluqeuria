@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>MrInformático - Nuevo Servicio Técnico</title>
+
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+
+<h2>MrInformático</h2>
+
+<div class="usuario_info">
+<span th:text="${#authentication.name}"></span>
+</div>
+
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img th:src="@{/img/logoblanco.png}" alt="Logo">
+</div>
+
+<nav>
+
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas">🛒 Productos</a>
+<a href="/clientes">👥 Clientes</a>
+<a href="/servicioTecnico" class="active">🔧 Servicio Técnico</a>
+<a href="/stock">📦 Stock</a>
+<a href="/facturas">📄 Facturas</a>
+<a href="/pedidos">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+
+</nav>
+
+</aside>
+
+<main>
+
+<h1>Nuevo Servicio Técnico</h1>
+
+<form id="formServicio" class="form_administracion">
+
+<div class="form_grupo">
+<label>Cliente</label>
+<select id="cliente"></select>
+</div>
+
+<div class="form_grupo">
+<label>Dispositivo</label>
+<input type="text" id="dispositivo" required>
+</div>
+
+<div class="form_grupo">
+<label>Problema</label>
+<input type="text" id="problema" required>
+</div>
+<div class="form_grupo">
+<label>Precio</label>
+<input type="number" id="precio" step="0.01" required>
+</div>
+
+<div class="form_grupo">
+<label>Estado</label>
+<select id="estado">
+<option value="PENDIENTE">PENDIENTE</option>
+<option value="REPARADO">REPARADO</option>
+<option value="ENTREGADO">ENTREGADO</option>
+</select>
+</div>
+
+<div class="form_grupo">
+<button type="submit" class="btn_crear">
+Crear servicio
+</button>
+</div>
+
+</form>
+
+</main>
+
+</div>
+
+<script>
+
+lucide.createIcons();
+
+fetch("/api/clientes")
+.then(r => r.json())
+.then(data => {
+
+const select = document.getElementById("cliente");
+
+data.forEach(cliente => {
+
+select.innerHTML += `
+<option value="${cliente.id}">
+${cliente.nombre}
+</option>
+`;
+
+});
+
+});
+
+
+document.getElementById("formServicio")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const datos = {
+
+clienteId: document.getElementById("cliente").value,
+dispositivo: document.getElementById("dispositivo").value,
+problema: document.getElementById("problema").value,
+estado: document.getElementById("estado").value,
+precio: parseFloat(document.getElementById("precio").value)
+
+};
+
+fetch("/api/servicios",{
+
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify(datos)
+
+})
+.then(()=>{
+
+window.location.href="/servicioTecnico";
+
+});
+
+});
+
+</script>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

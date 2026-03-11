@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>MrInformático - Servicio Técnico</title>
+
+<link rel="stylesheet" href="/css/estilos.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático - Servicio Técnico</h2>
+
+<div class="usuario_info">
+ <span th:text="${#authentication.name}"></span>
+</div>
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img src="/img/logoblanco.png" alt="Logo">
+</div>
+
+<nav>
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas" >🛒 Productos</a>
+<a href="/clientes" >👥 Clientes</a>
+<a href="/servicioTecnico" class="active">🔧 Servicio Técnico</a>
+<a href="/stock">📦 Stock</a>
+<a href="/facturas">📄 Facturas</a>
+<a href="/pedidos">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+</nav>
+
+</aside>
+
+<main>
+
+<h1>Servicio Técnico</h1>
+<button onclick="nuevoServicio()" class="nueva">
+🔧 Nuevo servicio
+</button>
+<p>Equipos en reparación</p>
+
+<table>
+
+<thead>
+<tr>
+
+<th>Cliente</th>
+<th>Dispositivo</th>
+<th>Problema</th>
+<th>Precio</th>
+<th>Estado</th>
+<th>Fecha</th>
+<th>Eliminar</th>
+
+</tr>
+</thead>
+
+<tbody id="tablaServicios">
+</tbody>
+
+</table>
+
+</main>
+
+</div>
+
+<script>
+lucide.createIcons();
+fetch("/api/servicios")
+.then(response => response.json())
+.then(data => {
+
+    const tabla = document.getElementById("tablaServicios");
+
+    data.forEach(servicio => {
+
+        const fila = `
+        <tr>
+
+       
+
+            <td>${servicio.cliente ? servicio.cliente.nombre : "Sin cliente"}</td>
+
+            <td>${servicio.dispositivo}</td>
+
+            <td>${servicio.problema}</td>
+            <td>${servicio.precio}€</td>
+           <td>
+<select class="estado ${servicio.estado.toLowerCase()}"
+onchange="cambiarEstado(${servicio.id}, this.value)">
+
+<option value="PENDIENTE" ${servicio.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option>
+<option value="REPARADO" ${servicio.estado=="REPARADO"?"selected":""}>REPARADO</option>
+<option value="ENTREGADO" ${servicio.estado=="ENTREGADO"?"selected":""}>ENTREGADO</option>
+
+</select>
+</td>
+
+            <td>${servicio.fecha ? new Date(servicio.fecha).toLocaleDateString() : ""}</td>
+<td>
+<button onclick="eliminarServicio(${servicio.id})" class="btn_eliminar">
+🗑
+</button>
+</td>
+        </tr>
+        `;
+
+        tabla.innerHTML += fila;
+
+    });
+
+});
+function cambiarEstado(id, estado){
+
+fetch(`/api/servicios/${id}/estado`,{
+method:"PUT",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify({estado: estado})
+})
+.then(()=> location.reload());
+
+}
+function nuevoServicio(){
+    window.location.href="/nuevoServicio";
+}
+let servicioEliminar = null;
+
+function eliminarServicio(id){
+
+servicioEliminar = id;
+
+document.getElementById("confirmEliminarServicio")
+.classList.add("mostrar");
+
+}
+
+function cerrarConfirmServicio(){
+
+document.getElementById("confirmEliminarServicio")
+.classList.remove("mostrar");
+
+}
+
+function confirmarEliminarServicio(){
+
+fetch("/api/servicios/"+servicioEliminar,{
+method:"DELETE"
+})
+.then(()=> location.reload());
+
+}
+
+</script>
+<div id="confirmEliminarServicio" class="confirm_eliminar">
+
+<div class="confirm_box">
+
+<p>¿Eliminar servicio?</p>
+
+<div class="acciones_confirm">
+
+<button onclick="confirmarEliminarServicio()" class="btn_confirmar">
+Eliminar
+</button>
+
+<button onclick="cerrarConfirmServicio()" class="btn_cancelar">
+Cancelar
+</button>
+
+</div>
+
+</div>
+
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

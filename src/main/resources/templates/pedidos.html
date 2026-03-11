@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>MrInformático - Pedidos</title>
+
+<link rel="stylesheet" th:href="@{/css/estilos.css}">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body id="body_dashboard">
+
+<header>
+<h2>MrInformático</h2>
+<div class="usuario_info">
+<span th:text="${#authentication.name}"></span>
+</div>
+</header>
+
+<div class="dashboard">
+
+<aside>
+
+<div class="logo">
+<img th:src="@{/img/logoblanco.png}" alt="Logo">
+</div>
+
+<nav>
+<a href="/welcome">🏠 Inicio</a>
+<a href="/ventas">🛒 Productos</a>
+<a href="/clientes" >👥 Clientes</a>
+<a href="/servicioTecnico">🔧 Servicio Técnico</a>
+<a href="/stock">📦 Stock</a>
+<a href="/facturas">📄 Facturas</a>
+<a href="/pedidos" class="active">🚚 Pedidos</a>
+<a href="/empleados">👤 Empleados</a>
+<a href="/administracion">⚙ Administración</a>
+<a href="/logout">Cerrar sesión</a>
+</nav>
+
+</aside>
+
+<main>
+
+<h1>Pedidos</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Fecha</th>
+<th>Total</th>
+<th>Estado</th>
+<th>Productos</th>
+<th>Eliminar</th>
+
+</tr>
+</thead>
+
+<tbody id="tablaPedidos">
+</tbody>
+
+</table>
+
+</div>
+
+</main>
+
+</div>
+
+<script>
+lucide.createIcons();
+fetch("/api/pedidos")
+.then(response => response.json())
+.then(data => {
+
+    const tabla = document.getElementById("tablaPedidos");
+    data.sort((a,b)=> new Date(b.fecha) - new Date(a.fecha));
+
+    data.forEach(pedido => {
+
+       const fila = `
+<tr>
+<td>${pedido.cliente ? pedido.cliente.nombre : "Sin cliente"}</td>
+<td>${new Date(pedido.fecha).toLocaleDateString()}</td>
+<td>${pedido.total} €</td>
+
+<td>
+<select class="estado ${pedido.estado.toLowerCase()}" 
+onchange="cambiarEstado(${pedido.id}, this.value)">
+
+<option value="PENDIENTE" ${pedido.estado=="PENDIENTE"?"selected":""}>PENDIENTE</option>
+<option value="ENVIADO" ${pedido.estado=="ENVIADO"?"selected":""}>ENVIADO</option>
+<option value="ENTREGADO" ${pedido.estado=="ENTREGADO"?"selected":""}>ENTREGADO</option>
+
+</select>
+</td>
+
+<td>
+<button onclick="verProductos(${pedido.id})" class="btn_productos">
+📦 Ver productos
+</button>
+</td>
+<td>
+<button onclick="eliminarPedido(${pedido.id})" class="btn_eliminar">
+🗑
+</button>
+</td>
+</tr>
+
+<tr id="productos-${pedido.id}" style="display:none;">
+<td colspan="5">
+<ul id="lista-${pedido.id}" class="lista_productos"></ul>
+</td>
+</tr>
+`;
+
+        tabla.innerHTML += fila;
+
+    });
+
+});
+function cambiarEstado(id, estado){
+
+fetch(`/api/pedidos/${id}/estado`,{
+method:"PUT",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify({estado: estado})
+})
+.then(()=> location.reload());
+
+}
+
+function verProductos(id){
+
+const contenedor = document.getElementById("productos-"+id);
+
+if(contenedor.style.display === "none"){
+
+fetch("/api/pedidos/"+id+"/productos")
+.then(r => r.json())
+.then(data => {
+
+const lista = document.getElementById("lista-"+id);
+lista.innerHTML = "";
+
+data.forEach(p =>{
+
+lista.innerHTML += `<li>${p.producto.nombre}</li>`;
+
+});
+
+});
+
+contenedor.style.display = "table-row";
+
+}else{
+
+contenedor.style.display = "none";
+
+}
+
+}
+let pedidoEliminar = null;
+
+function eliminarPedido(id){
+
+pedidoEliminar = id;
+
+document.getElementById("confirmEliminar")
+.classList.add("mostrar");
+
+}
+
+function cerrarConfirm(){
+
+document.getElementById("confirmEliminar")
+.classList.remove("mostrar");
+
+}
+
+function confirmarEliminar(){
+
+fetch("/api/pedidos/"+pedidoEliminar,{
+method:"DELETE"
+})
+.then(()=> location.reload());
+
+}
+
+</script>
+<div id="confirmEliminar" class="modal_confirm">
+
+<div class="modal_contenido">
+
+<h3>⚠ Eliminar pedido</h3>
+
+<p>¿Eliminar este pedido?</p>
+
+<div class="botones_confirm">
+
+<button class="btn_cancelar" onclick="cerrarConfirm()">Cancelar</button>
+
+<button class="btn_eliminar" onclick="confirmarEliminar()">Eliminar</button>
+
+</div>
+
+</div>
+
+</div>
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
