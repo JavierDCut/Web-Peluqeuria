@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar cita</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2 th:text="'Reservar con ' + ${barbero.nombre}"></h2>
+    <p th:text="'Servicio seleccionado: ' + ${tipoServicio}"></p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <form th:action="@{/reservas/disponibilidad}" method="get">
+
+            <input type="hidden" name="barberoId" th:value="${barbero.id}">
+            <input type="hidden" name="tipo" th:value="${tipoServicio}">
+
+            <label>Elige una fecha</label>
+
+            <input type="date"
+                   name="fecha"
+                   th:value="${fecha}"
+                   required>
+
+            <br><br>
+
+            <button type="submit" class="boton">
+                Buscar disponibilidad
+            </button>
+
+        </form>
+
+        <br><br>
+<div th:if="${cerrado}" class="mensaje-error">
+
+    <h3>🚫 Día no disponible</h3>
+
+   
+
+</div>
+<div th:if="${error}" class="mensaje-error">
+
+    <strong>
+        ⚠ Aviso
+    </strong>
+
+    <p th:text="${error}"></p>
+
+</div>
+        <form th:if="${horas != null}"
+              th:action="@{/reservas/guardar}"
+              th:object="${reserva}"
+              method="post">
+
+            <input type="hidden" th:field="*{barberoId}">
+            <input type="hidden" th:field="*{tipoServicio}">
+            <input type="hidden" th:field="*{fecha}">
+
+            <label>Elige una hora</label>
+
+            <div class="horas">
+
+                <div th:each="hora : ${horas}">
+
+                    <label th:if="${!horasOcupadas.contains(hora)}"
+                           class="hora-disponible">
+
+                        <input type="radio"
+                               th:field="*{hora}"
+                               th:value="${hora}"
+                               required>
+
+                        <span th:text="${hora}"></span>
+
+                    </label>
+
+                    <span th:if="${horasOcupadas.contains(hora)}"
+                          class="hora-ocupada">
+                        Ocupada
+                    </span>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="pagar">
+                Confirmar cita
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

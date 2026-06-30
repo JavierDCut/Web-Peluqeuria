@@ -1,7 +1,22 @@
-<header th:fragment="${header}">
-    <h4>Mr informatico</h4>
-    <form method="post" th:action="@{/logout}">
-        <button type="submit">Cerrar sesión</button>
-    </form>
-    
+<header>
+    <h1>ELITE BARBER</h1>
+
+    <nav>
+        <a href="/home">Inicio</a>
+
+        <span sec:authorize="isAuthenticated()" class="bienvenido">
+            Bienvenido, <b th:text="${nombre}"></b>
+        </span>
+<a sec:authorize="hasRole('ADMIN')" href="/admin">
+    👑 Admin
+</a>
+
+        <a sec:authorize="isAuthenticated()" href="/carrito">🛒 Carrito</a>
+        <a sec:authorize="isAuthenticated()" href="/mis-pedidos">📦 Mis pedidos</a>
+            <a sec:authorize="isAuthenticated()" href="/mis-reservas">📅 Mis reservas</a>
+        <a sec:authorize="isAuthenticated()" href="/logout">Cerrar sesión</a>
+
+        <a sec:authorize="isAnonymous()" href="/register">Registrarse</a>
+        <a sec:authorize="isAnonymous()" href="/iniciarSesion">Iniciar sesión</a>
+    </nav>
 </header>

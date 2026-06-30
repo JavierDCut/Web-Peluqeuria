@@ -1,0 +1,78 @@
+<h2>Vacaciones de barberos</h2>
+
+
+<form action="/admin/vacaciones/guardar"
+      method="post">
+
+
+<label>Barbero</label>
+
+<select name="barbero.id">
+
+<option th:each="b : ${barberos}"
+        th:value="${b.id}"
+        th:text="${b.nombre}">
+</option>
+
+</select>
+
+
+<label>Desde</label>
+
+<input type="date"
+       name="fechaInicio">
+
+
+<label>Hasta</label>
+
+<input type="date"
+       name="fechaFin">
+
+
+<button type="submit">
+Guardar
+</button>
+
+
+</form>
+
+
+
+<hr>
+
+
+
+<h3>Vacaciones actuales</h3>
+
+
+<table>
+
+<tr>
+<th>Barbero</th>
+<th>Desde</th>
+<th>Hasta</th>
+<th></th>
+</tr>
+
+
+<tr th:each="v : ${vacaciones}">
+
+<td th:text="${v.barbero.nombre}"></td>
+
+<td th:text="${v.fechaInicio}"></td>
+
+<td th:text="${v.fechaFin}"></td>
+
+
+<td>
+
+<a th:href="@{/admin/vacaciones/eliminar/{id}(id=${v.id})}">
+Eliminar
+</a>
+
+</td>
+
+</tr>
+
+
+</table>

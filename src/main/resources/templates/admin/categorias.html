@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Categorías - Admin</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2>Administración de categorías</h2>
+    <p>Gestiona las categorías de productos.</p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <form th:action="@{/admin/categorias}"
+              th:object="${categoria}"
+              method="post">
+
+            <input type="text"
+                   th:field="*{nombre}"
+                   placeholder="Nombre de la categoría"
+                   required>
+
+            <button class="boton" type="submit">
+                Guardar categoría
+            </button>
+
+        </form>
+
+        <br><br>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="categoria : ${categorias}">
+                    <td th:text="${categoria.id}"></td>
+                    <td th:text="${categoria.nombre}"></td>
+                    <td>
+                        <a class="eliminar"
+                           th:href="@{/admin/categorias/eliminar/{id}(id=${categoria.id})}"
+                           onclick="return confirm('¿Seguro que quieres eliminar esta categoría?');">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

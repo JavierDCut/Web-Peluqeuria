@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Panel de Administración</title>
+
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/header.css">
+<link rel="stylesheet" href="/css/footer.css">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+
+    <h2>Panel de Administración</h2>
+
+    <p>Bienvenido al panel de gestión de Elite Barber.</p>
+
+</section>
+
+<main>
+
+    <section class="dashboard">
+
+        <div class="card-admin">
+
+            <h3>📦 Productos</h3>
+
+            <p th:text="${productos}"></p>
+
+        </div>
+
+        <div class="card-admin">
+
+            <h3>🏷 Categorías</h3>
+
+            <p th:text="${categorias}"></p>
+
+        </div>
+
+        <div class="card-admin">
+
+            <h3>📋 Pedidos</h3>
+
+            <p th:text="${pedidos}"></p>
+
+        </div>
+
+        <div class="card-admin">
+
+            <h3>👥 Usuarios</h3>
+
+            <p th:text="${usuarios}"></p>
+
+        </div>
+<div class="card-admin">
+    <h3>💰 Ventas hoy</h3>
+    <p><span th:text="${#numbers.formatDecimal(ventasHoy,1,2)}"></span> €</p>
+</div>
+
+<div class="card-admin">
+    <h3>📆 Ventas mes</h3>
+    <p><span th:text="${#numbers.formatDecimal(ventasMes,1,2)}"></span> €</p>
+</div>
+
+<div class="card-admin">
+    <h3>⏳ Pendientes</h3>
+    <p th:text="${pedidosPendientes}"></p>
+</div>
+    </section>
+
+    <section class="acciones-admin">
+
+        <a href="/admin/productos/nuevo" class="accion">
+            ➕ Añadir producto
+        </a>
+
+        <a href="/admin/productos" class="accion">
+            📦 Gestionar productos
+        </a>
+        <a href="/admin/reservas" class="accion">
+    📅 Gestionar reservas
+</a>
+
+        <a href="/admin/categorias" class="accion">
+            🏷 Gestionar categorías
+        </a>
+
+        <a href="/admin/pedidos" class="accion">
+            📋 Gestionar pedidos
+        </a>
+
+        <a href="/home" class="accion">
+            🏠 Volver a la tienda
+        </a>
+
+<a href="/admin/horarios" class="accion">
+    🕒 Gestionar horarios
+</a>
+<a href="/admin/vacaciones" class="accion">
+🏖️ Vacaciones barberos
+</a>
+<a href="/admin/ausencias" class="accion">
+    📅 Ausencias barberos
+</a>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

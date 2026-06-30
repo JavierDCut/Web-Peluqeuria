@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pago por Bizum</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2>Pago por Bizum</h2>
+    <p>Tu pedido se ha registrado correctamente.</p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <div class="sin-pedidos">
+
+            <h3>Pedido pendiente de pago</h3>
+
+            <p>
+                Realiza un Bizum al número:
+            </p>
+
+            <h2 style="color:#00c853;">612 345 678</h2>
+
+            <p>
+                Concepto:
+                <strong th:text="'Pedido #' + ${pedido.id}"></strong>
+            </p>
+
+            <p>
+                Importe:
+                <strong th:text="${#numbers.formatDecimal(pedido.total,1,2)} + ' €'"></strong>
+            </p>
+
+            <p>
+                Cuando recibamos el Bizum, cambiaremos tu pedido a PAGADO.
+            </p>
+
+            <a href="/mis-pedidos" class="boton">
+                Ver mis pedidos
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

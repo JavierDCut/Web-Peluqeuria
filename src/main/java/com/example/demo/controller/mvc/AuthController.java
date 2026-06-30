@@ -1,5 +1,5 @@
 package com.example.demo.controller.mvc;
-
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,10 +7,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.demo.dto.UsuarioDTO;
-import com.example.demo.repository.ClienteRepository;
-import com.example.demo.repository.PedidoRepository;
-import com.example.demo.repository.ServicioTecnicoRepository;
-import com.example.demo.repository.VentaRepository;
+import com.example.demo.model.Usuario;
+import com.example.demo.repository.UsuarioRepository;
 import com.example.demo.service.UsuarioService;
 
 import lombok.AllArgsConstructor;
@@ -21,23 +19,40 @@ public class AuthController {
     // Inyección de dependencias
 
     private final UsuarioService usuarioService;
-    private final VentaRepository ventaRepository;
-     private final ServicioTecnicoRepository servicioTecnicoRepository;
-      private final ClienteRepository clienteRepository;
-      private final PedidoRepository pedidoRepository;
+private final UsuarioRepository usuarioRepository;
   
 
     // Ruta que muestra el login de la página:
 
-    @GetMapping("/")
-    public String showHome() {
-        return "redirect:/login";
+
+    @GetMapping("/home")
+    public String mostrarLogin() {
+        
+        return "home";
+    }
+    @ModelAttribute("nombre")
+public String nombreUsuario(Authentication authentication) {
+
+    if (authentication == null || !authentication.isAuthenticated()
+            || authentication.getName().equals("anonymousUser")) {
+        return "";
     }
 
-    @GetMapping("/login")
-    public String mostrarLogin() {
-        return "login";
+    Usuario usuario = usuarioRepository
+            .findByEmail(authentication.getName())
+            .orElse(null);
+
+    if (usuario == null) {
+        return "";
     }
+
+    return usuario.getNombreCompleto();
+}
+      @GetMapping("/iniciarSesion")
+    public String iniciarSesion() {
+        return "iniciarSesion";
+    }
+
 
     // Ruta que muestra y guarda un nuevo usuario
 
@@ -49,22 +64,19 @@ public class AuthController {
 
     @PostMapping("/register")
     public String guardarUsuarioRegistrado(@ModelAttribute UsuarioDTO usuario) {
-        usuarioService.registerNewUser(usuario);
-        return "redirect:/login";
+        usuarioService.registrarNuevoUsuario(usuario);
+        return "redirect:/iniciarSesion";
 
     }
 
     // Ruta para mostrar la página de bienvenida
 
-   @GetMapping("/welcome")
-public String dashboard(Model model){
+  
 
-    model.addAttribute("ventas", pedidoRepository.contarVentas());
-    model.addAttribute("equiposReparacion", servicioTecnicoRepository.contarReparaciones());
-    model.addAttribute("clientes", clienteRepository.count());
-    model.addAttribute("stockTotal", ventaRepository.stockTotal());
 
-    return "welcome";
-}
+
+
+
+
 
 }

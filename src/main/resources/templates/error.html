@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Error - Elite Barber</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+     <link rel="stylesheet" href= "/css/header.css">
+   <link rel="stylesheet" href= "/css/footer.css">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+
+    <h2>⚠️ Ha ocurrido un problema</h2>
+
+</section>
+
+<div class="sin-pedidos">
+
+    <h3 th:text="${mensaje}"></h3>
+
+    <br>
+
+    <a href="/home" class="boton">
+        Volver al inicio
+    </a>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

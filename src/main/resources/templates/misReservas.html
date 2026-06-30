@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mis reservas</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2>Mis reservas</h2>
+    <p>Consulta tus próximas citas en Elite Barber.</p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Barbero</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="reserva : ${reservas}">
+                    <td th:text="${reserva.tipoServicio}"></td>
+                    <td th:text="${reserva.barbero.nombre}"></td>
+                    <td th:text="${reserva.fecha}"></td>
+                    <td th:text="${reserva.hora}"></td>
+                    <td th:text="${reserva.estado}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

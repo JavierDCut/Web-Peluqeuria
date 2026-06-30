@@ -1,46 +1,38 @@
 package com.example.demo.service;
-import java.time.LocalDateTime;
+
 import java.util.List;
 
-import org.springframework.stereotype.Service;
-
+import com.example.demo.dto.CheckoutDTO;
+import com.example.demo.model.EstadoPedido;
 import com.example.demo.model.Pedido;
-import com.example.demo.model.PedidoProducto;
-import com.example.demo.repository.PedidoProductoRepository;
-import com.example.demo.repository.PedidoRepository;
+import com.example.demo.model.Usuario;
 
-import jakarta.transaction.Transactional;
-import lombok.AllArgsConstructor;
-@Service @AllArgsConstructor
-public class PedidoService {
-       private final PedidoRepository pedidoRepository;
-       private final PedidoProductoRepository pedidoProductoRepository;
+public interface PedidoService {
 
-  
+    Pedido obtenerPedidoBorrador(Usuario usuario);
 
-    public List<Pedido> obtenerPedidos() {
-        return pedidoRepository.findAll();
-    }
-    public Pedido obtenerPedidoPorId(Long id){
-    return pedidoRepository.findById(id).orElseThrow();
-}
+    Pedido crearPedido(Usuario usuario);
 
-public Pedido guardarPedido(Pedido pedido){
+    List<Pedido> obtenerPedidosUsuario(Usuario usuario);
 
-    pedido.setFecha(LocalDateTime.now());
+    void guardar(Pedido pedido);
 
-    return pedidoRepository.save(pedido);
-}
-public List<PedidoProducto> obtenerProductosDePedido(Long id){
-    Pedido pedido = pedidoRepository.findById(id).orElseThrow();
-    return pedido.getProductos();
-}
-@Transactional
-public void eliminarPedido(Long id){
+    void finalizarCompra(Pedido pedido, CheckoutDTO checkoutDTO);
 
-    pedidoProductoRepository.deleteByPedidoId(id);
+    List<Pedido> obtenerPedidosFinalizadosUsuario(Usuario usuario);
 
-    pedidoRepository.deleteById(id);
+    Pedido obtenerPorId(Long id);
+
+    List<Pedido> obtenerTodos();
+
+    void cambiarEstado(Long pedidoId, EstadoPedido estado);
+
+    List<EstadoPedido> obtenerEstadosDisponibles(Pedido pedido);
+
+    Double ventasHoy();
+
+Double ventasMes();
+
+Long pedidosPendientes();
 
 }
-} // class

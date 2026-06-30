@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Administración de Productos</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href= "/css/header.css">
+   <link rel="stylesheet" href= "/css/footer.css">
+
+    <style>
+
+       
+        h1{
+            margin-bottom:30px;
+        }
+
+        .boton{
+            display:inline-block;
+            background:#00c853;
+            color:black;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:30px;
+            font-weight:bold;
+            margin-bottom:30px;
+        }
+
+        table{
+
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 20px rgba(0,0,0,.2);
+
+        }
+
+        th{
+
+            background:black;
+            color:white;
+            padding:15px;
+
+        }
+
+        td{
+
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+
+        }
+
+        tr:hover{
+
+            background:#f5f5f5;
+
+        }
+
+        .editar{
+
+            color:blue;
+            text-decoration:none;
+            margin-right:10px;
+
+        }
+
+        .eliminar{
+
+            color:red;
+            text-decoration:none;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<h1>Administración de productos</h1>
+
+<a class="boton" href="/admin/productos/nuevo">
+    + Nuevo producto
+</a>
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr th:each="producto : ${productos}">
+
+            <td th:text="${producto.id}"></td>
+
+            <td th:text="${producto.nombre}"></td>
+
+       <td th:text="${producto.categoria != null ? producto.categoria.nombre : 'Sin categoría'}"></td>
+
+            <td th:text="${producto.precio} + ' €'"></td>
+
+            <td th:text="${producto.stock}"></td>
+
+            <td>
+
+                <a class="editar"
+                   th:href="@{/admin/productos/editar/{id}(id=${producto.id})}">
+                    Editar
+                </a>
+
+              <a class="eliminar"
+   th:href="@{/admin/productos/eliminar/{id}(id=${producto.id})}"
+   onclick="return confirm('¿Seguro que quieres eliminar este producto?');">
+    Eliminar
+</a>
+
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+
+</html>

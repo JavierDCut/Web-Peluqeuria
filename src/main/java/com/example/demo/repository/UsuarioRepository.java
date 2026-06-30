@@ -10,12 +10,12 @@ import com.example.demo.model.Usuario;
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    // Encontrar usuario mediante el username
+    Optional<Usuario> findByEmail(String email);
 
-    public Optional<Usuario> findByUsername(String username);
+    Optional<Usuario> findByUsername(String username);
 
-    // Comprobar si un usuario existe por username:
+    boolean existsByEmail(String email);
 
-    public Boolean existsByUsername(String username);
+    boolean existsByUsername(String username);
 
 }

@@ -17,32 +17,50 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/api/**")
-                .disable()
-            )
-            .formLogin(login -> login
-                .loginPage("/login")
-                .defaultSuccessUrl("/welcome")
-                .permitAll()
-            )
-            .logout(logout -> logout
-                .logoutUrl("/logout")
-                .logoutSuccessUrl("/login")
-                .permitAll()
-            )
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/**", "/login", "/register").permitAll()
-                .requestMatchers("/css/**").permitAll()
-                .anyRequest().authenticated()
-            );
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        return http.build();
+    http
+        .csrf(csrf -> csrf.disable())
 
-    }
+     .authorizeHttpRequests(auth -> auth
+    .requestMatchers(
+        "/home",
+        "/register",
+        "/iniciarSesion",
+        "/ropa",
+        "/accesorios",
+        "/promociones",
+        "/ofertas",
+        "/reservas/**",
+        "/img/**",
+        "/css/**",
+        "/js/**"
+    ).permitAll()
+
+    .requestMatchers("/admin/**").hasRole("ADMIN")
+    .requestMatchers("/carrito/**", "/checkout", "/bizum-instrucciones/**").hasRole("USER")
+    .requestMatchers("/reservas/**").hasRole("USER")
+    .requestMatchers("/mis-reservas").hasRole("USER")
+    .anyRequest().authenticated()
+)
+
+        .formLogin(login -> login
+            .loginPage("/iniciarSesion")
+            .loginProcessingUrl("/iniciarSesion")
+            .defaultSuccessUrl("/home", true)
+            .failureUrl("/iniciarSesion?error=true")
+            .permitAll()
+        )
+
+        .logout(logout -> logout
+            .logoutUrl("/logout")
+            .logoutSuccessUrl("/home")
+            .permitAll()
+        );
+
+    return http.build();
+}
 
 
 }

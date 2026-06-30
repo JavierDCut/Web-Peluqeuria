@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle pedido - Elite Barber</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+      <link rel="stylesheet" href= "/css/header.css">
+   <link rel="stylesheet" href= "/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2 th:text="'Pedido #' + ${pedido.id}"></h2>
+    <p th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <div class="estado-pedido">
+            <strong>Estado:</strong>
+            <span class="estado estado-pagado" th:text="${pedido.estado}"></span>
+        </div>
+
+        <div class="producto-carrito" th:each="detalle : ${detalles}">
+
+            <img th:src="@{/img/{imagen}(imagen=${detalle.producto.imagen})}">
+
+            <div class="info-carrito">
+                <h3 th:text="${detalle.producto.nombre}"></h3>
+                <p th:text="${detalle.producto.descripcion}"></p>
+            </div>
+
+            <div>
+                <strong>Precio:</strong>
+                <span th:text="${#numbers.formatDecimal(detalle.precioUnitario,1,2)}"></span> €
+            </div>
+
+            <div>
+                <strong>Cantidad:</strong>
+                <span th:text="${detalle.cantidad}"></span>
+            </div>
+
+            <div class="precio">
+                <span th:text="${#numbers.formatDecimal(detalle.cantidad * detalle.precioUnitario,1,2)}"></span> €
+            </div>
+
+        </div>
+
+    </section>
+
+    <aside class="resumen">
+        <h3>Resumen</h3>
+
+        <div class="linea">
+            <span>Total</span>
+            <strong>
+                <span th:text="${#numbers.formatDecimal(pedido.total,1,2)}"></span> €
+            </strong>
+        </div>
+        <a class="boton"
+   th:href="@{/mis-pedidos/{id}/factura(id=${pedido.id})}">
+    Descargar factura PDF
+</a>
+        <a href="/mis-pedidos" class="pagar">Volver a mis pedidos</a>
+    </aside>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

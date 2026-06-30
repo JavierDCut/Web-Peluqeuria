@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Elegir Barbero</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+
+    <style>
+
+        .titulo{
+            text-align:center;
+            margin:50px 0;
+        }
+
+        .titulo h2{
+            font-size:42px;
+            color:#111;
+        }
+
+        .titulo p{
+            font-size:20px;
+            color:#666;
+            margin-top:10px;
+        }
+
+        .contenedor-barberos{
+
+            width:95%;
+            margin:auto;
+
+            display:flex;
+            justify-content:center;
+            gap:40px;
+            flex-wrap:wrap;
+
+            margin-bottom:60px;
+
+        }
+
+        .barbero{
+
+            width:380px;
+            background:white;
+            border-radius:20px;
+            overflow:hidden;
+            box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+            transition:.3s;
+
+            text-align:center;
+
+        }
+
+        .barbero:hover{
+
+            transform:translateY(-10px);
+
+        }
+
+        .barbero img{
+
+            width:100%;
+            height:420px;
+            object-fit:cover;
+
+        }
+
+        .barbero h3{
+
+            margin-top:20px;
+            font-size:30px;
+
+        }
+
+        .barbero p{
+
+            color:#666;
+            margin:10px 25px;
+
+        }
+
+        .experiencia{
+
+            font-weight:bold;
+            color:#00c853;
+            margin-bottom:15px;
+
+        }
+
+        .boton{
+
+            display:inline-block;
+
+            margin:20px;
+
+            background:#00c853;
+            color:black;
+
+            padding:15px 35px;
+
+            text-decoration:none;
+
+            border-radius:40px;
+
+            font-weight:bold;
+
+            transition:.3s;
+
+        }
+
+        .boton:hover{
+
+            background:black;
+            color:white;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+
+    <h2>Elige tu barbero</h2>
+
+    <p>
+        Selecciona el profesional que realizará tu servicio.
+    </p>
+
+</section>
+
+<section class="contenedor-barberos">
+
+    <div class="barbero"
+         th:each="barbero : ${barberos}">
+
+        <img th:src="@{/img/{foto}(foto=${barbero.imagen})}">
+
+        <h3 th:text="${barbero.nombre}"></h3>
+
+        <p th:text="${barbero.especialidad}"></p>
+
+        <div class="experiencia">
+
+            ⭐⭐⭐⭐⭐
+
+            <br>
+
+            +10 años de experiencia
+
+        </div>
+
+        <a class="boton"
+           th:href="@{/reservas/calendario/{id}/{tipo}(id=${barbero.id},tipo=${tipoServicio})}">
+
+            Seleccionar
+
+        </a>
+
+    </div>
+
+</section>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

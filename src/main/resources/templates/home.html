@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Elite Barber</title>
+
+    <!-- Fuente de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href= "/css/header.css">
+   <link rel="stylesheet" href= "/css/footer.css">
+
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/bienvenida :: bienvenida}"></div>
+<main>
+
+    <a href="/reservas/barberos/PELO_BARBA" class="servicio">
+        <img src="/img/corteDegradado.jpg">
+        <h2>Degradado + Barba</h2>
+        <div class="precio">20 €</div>
+    </a>
+
+    <a href="/reservas/barberos/BARBA" class="servicio">
+        <img src="/img/barba.jpg">
+        <h2>Barba</h2>
+        <div class="precio">8 €</div>
+    </a>
+
+    <a href="/reservas/barberos/PELO" class="servicio">
+        <img src="/img/corte.jpg">
+        <h2>Corte</h2>
+        <div class="precio">13 €</div>
+    </a>
+
+</main>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

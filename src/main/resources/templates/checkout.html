@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout - Elite Barber</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2>Finalizar compra</h2>
+    <p>Introduce tus datos de envío y selecciona la forma de pago.</p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <form th:action="@{/checkout}"
+              th:object="${checkout}"
+              method="post"
+              class="form-checkout">
+
+            <input type="text"
+                   th:field="*{direccionEnvio}"
+                   placeholder="Dirección de envío"
+                   required>
+
+            <input type="text"
+                   th:field="*{telefono}"
+                   placeholder="Teléfono de contacto"
+                   required>
+
+            <input type="text"
+                   th:field="*{codigoPostal}"
+                   placeholder="Código postal"
+                   required>
+
+            <label>Forma de pago</label>
+
+            <select th:field="*{formaPago}" required>
+                <option value="">Selecciona una opción</option>
+                <option th:each="forma : ${formasPago}"
+                        th:value="${forma}"
+                        th:text="${forma}">
+                </option>
+            </select>
+
+            <button type="submit" class="pagar">
+                Confirmar compra
+            </button>
+
+        </form>
+
+    </section>
+
+    <aside class="resumen">
+        <h3>Resumen</h3>
+
+        <div class="linea">
+            <span>Total</span>
+            <strong>
+                <span th:text="${#numbers.formatDecimal(total,1,2)}"></span> €
+            </strong>
+        </div>
+
+        <a href="/carrito" class="boton">
+            Volver al carrito
+        </a>
+    </aside>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

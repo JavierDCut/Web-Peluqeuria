@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Administrar reservas</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2>Administración de reservas</h2>
+    <p>Gestiona todas las citas de Elite Barber.</p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Barbero</th>
+                    <th>Servicio</th>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="reserva : ${reservas}">
+                    <td th:text="${reserva.id}"></td>
+                    <td th:text="${reserva.usuario.nombreCompleto}"></td>
+                    <td th:text="${reserva.barbero.nombre}"></td>
+                    <td th:text="${reserva.tipoServicio}"></td>
+                    <td th:text="${reserva.fecha}"></td>
+                    <td th:text="${reserva.hora}"></td>
+                    <td>
+
+    <span th:if="${reserva.estado == 'CONFIRMADA'}"
+          class="estado-confirmada">
+        CONFIRMADA
+    </span>
+
+    <span th:if="${reserva.estado == 'CANCELADA'}"
+          class="estado-cancelada">
+        CANCELADA
+    </span>
+
+</td>
+                    <td>
+    <a class="boton"
+       th:href="@{/admin/reservas/{id}(id=${reserva.id})}">
+        Ver
+    </a>
+</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

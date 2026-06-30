@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Horarios - Admin</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2>Horarios de la barbería</h2>
+    <p>Configura apertura, cierre y descanso por día.</p>
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Día</th>
+                    <th>Apertura</th>
+                    <th>Cierre</th>
+                    <th>Descanso inicio</th>
+                    <th>Descanso fin</th>
+                    <th>Abierto</th>
+                    <th>Guardar</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="horario : ${horarios}">
+
+                    <form th:action="@{/admin/horarios/guardar}" method="post">
+
+                        <input type="hidden" name="id" th:value="${horario.id}">
+                        <input type="hidden" name="diaSemana" th:value="${horario.diaSemana}">
+
+                        <td th:text="${horario.diaSemana}"></td>
+
+                        <td>
+                            <input type="time"
+                                   name="horaApertura"
+                                   th:value="${horario.horaApertura}">
+                        </td>
+
+                        <td>
+                            <input type="time"
+                                   name="horaCierre"
+                                   th:value="${horario.horaCierre}">
+                        </td>
+
+                        <td>
+                            <input type="time"
+                                   name="descansoInicio"
+                                   th:value="${horario.descansoInicio}">
+                        </td>
+
+                        <td>
+                            <input type="time"
+                                   name="descansoFin"
+                                   th:value="${horario.descansoFin}">
+                        </td>
+
+                        <td>
+                            <input type="checkbox"
+                                   name="abierto"
+                                   value="true"
+                                   th:checked="${horario.abierto}">
+                        </td>
+
+                        <td>
+                            <button type="submit" class="boton">
+                                Guardar
+                            </button>
+                        </td>
+
+                    </form>
+
+                </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

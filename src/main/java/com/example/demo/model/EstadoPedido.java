@@ -1,7 +1,13 @@
 package com.example.demo.model;
 
 public enum EstadoPedido {
-PENDIENTE,
+
+    BORRADOR,
+    PENDIENTE_PAGO,
+    PAGADO,
+    PREPARANDO,
     ENVIADO,
-    ENTREGADO
+    ENTREGADO,
+    CANCELADO
+
 }

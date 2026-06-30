@@ -1,6 +1,352 @@
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 20px;
+/* =========================
+   ESTILOS GENERALES
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#ececec;
+}
+
+/* =========================
+   CABECERA
+========================= */
+
+header{
+    background:black;
+    height:110px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+}
+
+header h1{
+    color:white;
+    font-size:42px;
+    font-family:'Cinzel',serif;
+    letter-spacing:4px;
+}
+
+/* Menú de navegación */
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    padding:12px 22px;
+    border:2px solid #00c853;
+    border-radius:30px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+nav a:hover{
+    background:#00c853;
+    color:black;
+}
+
+/* Texto de bienvenida cuando el usuario inicia sesión */
+
+.bienvenido{
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    margin-right:20px;
+}
+
+.bienvenido b{
+    color:white;
+}
+
+/* =========================
+   SECCIÓN BIENVENIDA
+========================= */
+
+.bienvenida{
+    background:white;
+    text-align:center;
+    padding:50px 20px;
+}
+
+.bienvenida h2{
+    font-size:40px;
+    color:#111;
+    margin-bottom:15px;
+    font-family:'Cinzel', serif;
+}
+
+.bienvenida p{
+    font-size:18px;
+    color:#666;
+    margin-bottom:40px;
+}
+
+/* Tarjetas superiores: ropa, accesorios, promociones y ofertas */
+
+.destacados{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    width:95%;
+    margin:auto;
+}
+
+.destacado{
+    background:black;
+    color:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    text-align:center;
+    transition:.3s;
+    text-decoration:none;
+    display:block;
+}
+
+.destacado:hover{
+    background:#00c853;
+    color:black;
+    transform:translateY(-8px);
+}
+
+.destacado h3{
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.destacado p{
+    color:inherit;
+    margin:0;
+    font-size:16px;
+}
+
+/* =========================
+   TÍTULOS DE PÁGINAS
+========================= */
+
+.titulo{
+    text-align:center;
+    padding:50px 20px 20px;
+}
+
+.titulo h2{
+    font-size:42px;
+    font-family:'Cinzel',serif;
+    color:#111;
+}
+
+.titulo p{
+    margin-top:10px;
+    color:#666;
+    font-size:18px;
+}
+
+/* =========================
+   CUERPO PRINCIPAL
+========================= */
+
+main{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    padding:40px 60px 80px;
+}
+
+/* =========================
+   TARJETAS DE SERVICIOS
+   Página principal: cortes
+========================= */
+
+.servicio{
+    width:520px;
+    height:580px;
+    background:white;
+    border-radius:20px;
+    box-shadow:0px 10px 20px rgba(0,0,0,0.25);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.servicio:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.servicio img{
+    width:100%;
+    height:400px;
+    object-fit:cover;
+}
+
+.servicio h2{
+    font-size:22px;
+    margin:20px 10px 10px;
+    text-align:center;
+    color:#222;
+}
+
+/* =========================
+   TARJETAS DE PRODUCTOS
+   Ropa y accesorios
+========================= */
+
+.producto{
+    width:420px;
+    height:600px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+    transition:.3s;
+    text-align:center;
+}
+
+.producto:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.producto img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.producto h3{
+    margin-top:20px;
+    font-size:24px;
+    color:#222;
+}
+
+/* =========================
+   TARJETAS DE PROMOCIONES
+========================= */
+
+.promo{
+    width:380px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.promo:hover{
+    transform:translateY(-10px);
+}
+
+.promo img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+/* =========================
+   TARJETAS DE OFERTAS
+========================= */
+
+.oferta{
+    width:360px;
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+    transition:.3s;
+    text-align:center;
+}
+
+.oferta:hover{
+    transform:translateY(-10px) scale(1.03);
+}
+
+.oferta img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+/* =========================
+   CONTENIDO INTERNO DE TARJETAS
+========================= */
+
+.contenido{
+    padding:25px;
+    text-align:center;
+}
+
+.contenido h3{
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.descripcion{
+    color:#555;
+    margin-bottom:20px;
+}
+
+/* Precio normal */
+
+.precio{
+    font-size:35px;
+    color:#00c853;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* Precio anterior tachado */
+
+.antes{
+    color:red;
+    text-decoration:line-through;
+    font-size:20px;
+}
+
+/* Precio rebajado */
+
+.ahora{
+    color:#00c853;
+    font-size:34px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+/* Botones de comprar o reservar */
+
+.boton{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 30px;
+    background:#00c853;
+    color:black;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.boton:hover{
+    background:black;
+    color:white;
+}
+.agotado{
+    display:inline-block;
+    margin-top:15px;
+    padding:12px 30px;
+    background:#c62828;
+    color:white;
+    border-radius:30px;
+    font-weight:bold;
+}
+.stock{
+    margin-top:10px;
+    color:#666;
+    font-size:15px;
 }

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"
+      xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Ausencias barberos</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+
+<body>
+
+
+<h1>Ausencias de barberos</h1>
+
+
+
+<div class="formulario">
+
+
+<form th:action="@{/admin/ausencias/guardar}"
+      th:object="${ausencia}"
+      method="post">
+
+
+
+<label>Barbero</label>
+
+<select th:field="*{barbero}">
+
+<option th:each="b : ${barberos}"
+        th:value="${b.id}"
+        th:text="${b.nombre}">
+</option>
+
+</select>
+
+
+
+<label>Fecha</label>
+
+<input type="date"
+       th:field="*{fecha}"
+       required>
+
+
+
+<label>Motivo</label>
+
+<input type="text"
+       th:field="*{motivo}"
+       placeholder="Ej: Médico">
+
+
+
+<button type="submit">
+Guardar ausencia
+</button>
+
+
+</form>
+
+
+</div>
+
+
+
+
+<h2>Días no disponibles</h2>
+
+
+
+<table>
+
+
+<tr>
+
+<th>Barbero</th>
+
+<th>Fecha</th>
+
+<th>Motivo</th>
+
+<th>Acción</th>
+
+</tr>
+
+
+
+<tr th:each="a : ${ausencias}">
+
+
+<td th:text="${a.barbero.nombre}">
+</td>
+
+
+<td th:text="${a.fecha}">
+</td>
+
+
+<td th:text="${a.motivo}">
+</td>
+
+
+<td>
+
+
+<a th:href="@{/admin/ausencias/eliminar/{id}(id=${a.id})}"
+   class="boton-cancelar">
+
+Eliminar
+
+</a>
+
+
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+</body>
+
+</html>

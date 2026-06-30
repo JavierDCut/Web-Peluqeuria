@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Administrar pedidos</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+    
+  <link rel="stylesheet" href= "/css/header.css">
+   <link rel="stylesheet" href= "/css/footer.css">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+
+    <h2>Administración de pedidos</h2>
+
+    <p>Gestiona todos los pedidos realizados por los clientes.</p>
+
+</section>
+
+<main>
+
+    <section class="productos-carrito">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="pedido : ${pedidos}">
+
+                    <td th:text="${pedido.id}"></td>
+
+                   <td th:text="${pedido.usuario.nombreCompleto}"></td>
+
+                    <td th:text="${#temporals.format(pedido.fecha,'dd/MM/yyyy HH:mm')}"></td>
+
+               <td>
+
+    <span class="estado"
+          th:classappend="${pedido.estado.name() == 'BORRADOR'} ? ' estado-borrador' :
+                          (${pedido.estado.name() == 'PENDIENTE_PAGO'} ? ' estado-pendiente' :
+                          (${pedido.estado.name() == 'PAGADO'} ? ' estado-pagado' :
+                          (${pedido.estado.name() == 'PREPARANDO'} ? ' estado-preparando' :
+                          (${pedido.estado.name() == 'ENVIADO'} ? ' estado-enviado' :
+                          (${pedido.estado.name() == 'ENTREGADO'} ? ' estado-entregado' :
+                          (${pedido.estado.name() == 'CANCELADO'} ? ' estado-cancelado' :
+                          ''))))))"
+          th:text="${pedido.estado}">
+    </span>
+
+</td>
+
+                    <td th:text="${#numbers.formatDecimal(pedido.total,1,2)} + ' €'"></td>
+
+                    <td>
+
+                        <a class="boton"
+                           th:href="@{/admin/pedidos/{id}(id=${pedido.id})}">
+                            Ver
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

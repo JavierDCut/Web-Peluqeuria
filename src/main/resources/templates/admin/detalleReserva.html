@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle reserva</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<section class="titulo">
+    <h2 th:text="'Reserva #' + ${reserva.id}"></h2>
+    <p>Detalle completo de la cita.</p>
+</section>
+<div th:if="${error}" class="mensaje-error">
+    <p th:text="${error}"></p>
+</div>
+
+<div th:if="${exito}" class="mensaje-exito">
+    <p th:text="${exito}"></p>
+</div>
+<main>
+
+    <section class="productos-carrito">
+
+        <form action="/admin/reservas/editar" method="post">
+
+    <input type="hidden"
+           name="reservaId"
+           th:value="${reserva.id}">
+
+    <table>
+
+        <tr>
+
+            <th>Cliente</th>
+
+            <td th:text="${reserva.usuario.nombreCompleto}"></td>
+
+        </tr>
+
+        <tr>
+
+            <th>Servicio</th>
+
+            <td th:text="${reserva.tipoServicio}"></td>
+
+        </tr>
+
+        <tr>
+
+            <th>Barbero</th>
+
+            <td>
+
+                <select name="barberoId">
+
+                    <option th:each="barbero : ${barberos}"
+                            th:value="${barbero.id}"
+                            th:text="${barbero.nombre}"
+                            th:selected="${barbero.id == reserva.barbero.id}">
+                    </option>
+
+                </select>
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <th>Fecha</th>
+
+            <td>
+
+                <input type="date"
+                       name="fecha"
+                       th:value="${reserva.fecha}">
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <th>Hora</th>
+
+            <td>
+
+                <select name="hora">
+
+                    <option th:each="hora : ${horas}"
+                            th:value="${hora}"
+                            th:text="${hora}"
+                            th:selected="${hora == reserva.hora}">
+                    </option>
+
+                </select>
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <th>Estado</th>
+
+            <td>
+
+                <span th:if="${reserva.estado == 'CONFIRMADA'}"
+                      class="estado-confirmada">
+                    CONFIRMADA
+                </span>
+
+                <span th:if="${reserva.estado == 'CANCELADA'}"
+                      class="estado-cancelada">
+                    CANCELADA
+                </span>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+    <br>
+
+    <button class="boton" type="submit">
+        Guardar cambios
+    </button>
+
+</form>
+        <br>
+
+        <a class="eliminar"
+           th:if="${reserva.estado != 'CANCELADA'}"
+           th:href="@{/admin/reservas/cancelar/{id}(id=${reserva.id})}"
+           onclick="return confirm('¿Seguro que quieres cancelar esta reserva?');">
+            Cancelar reserva
+        </a>
+
+        <br><br>
+
+        <a href="/admin/reservas" class="boton">
+            Volver a reservas
+        </a>
+
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
