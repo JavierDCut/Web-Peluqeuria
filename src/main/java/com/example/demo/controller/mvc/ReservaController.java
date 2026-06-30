@@ -1,5 +1,6 @@
 package com.example.demo.controller.mvc;
 
+import java.security.Principal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.ReservaDTO;
+import com.example.demo.dto.UsuarioDTO;
 import com.example.demo.model.Barbero;
 import com.example.demo.model.Reserva;
 import com.example.demo.model.TipoServicio;
@@ -20,6 +22,7 @@ import com.example.demo.repository.UsuarioRepository;
 import com.example.demo.service.AusenciaBarberoService;
 import com.example.demo.service.BarberoService;
 import com.example.demo.service.DiaCerradoService;
+import com.example.demo.service.EmailService;
 import com.example.demo.service.HorarioBarberiaService;
 import com.example.demo.service.ReservaService;
 import com.example.demo.service.VacacionBarberoService;
@@ -37,6 +40,7 @@ public class ReservaController {
     private final DiaCerradoService diaCerradoService;
     private final AusenciaBarberoService ausenciaBarberoService;
     private final VacacionBarberoService vacacionBarberoService;
+    private final EmailService emailService;
 
     @GetMapping("/reservas/barberos/{tipo}")
     public String elegirBarbero(@PathVariable TipoServicio tipo, Model model) {
@@ -188,7 +192,7 @@ public String calendario(@PathVariable Long barberoId,
  @PostMapping("/reservas/guardar")
 public String guardarReserva(@ModelAttribute ReservaDTO reservaDTO,
                              Authentication authentication,
-                             RedirectAttributes redirectAttributes) {
+                             RedirectAttributes redirectAttributes, Principal principal) {
 
     try {
 
@@ -213,7 +217,26 @@ public String guardarReserva(@ModelAttribute ReservaDTO reservaDTO,
                 + reservaDTO.getTipoServicio();
 
     }
+// 2. Disparamos el correo de la cita
+  try {
+    // 1. Sacamos el email del cliente que está logueado en la web
+    String emailCliente = principal.getName(); 
+    
+    // 2. Sacamos el nombre del usuario (si tu dto no lo tiene, puedes usar su email temporalmente)
+    String nombreCliente = principal.getName(); 
 
+    // 3. Convertimos el TipoServicio a texto (usando .getNombre() o .toString() según tu ENUM o Entidad)
+    String servicio = reservaDTO.getTipoServicio().toString(); 
+    
+    // 4. Juntamos la Fecha y la Hora en un texto bonito para el correo
+    String fechaHoraFormateada = "Día " + reservaDTO.getFecha() + " a las " + reservaDTO.getHora() + "h";
+
+    // 5. Enviamos al método con los 4 parámetros String correctos
+    emailService.enviarCorreoConfirmacionCita(emailCliente, nombreCliente, servicio, fechaHoraFormateada);
+    
+} catch (Exception e) {
+    System.out.println("Error al enviar el correo de la cita: " + e.getMessage());
+}
 
     return "redirect:/mis-reservas";
 }

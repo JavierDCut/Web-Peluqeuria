@@ -9,14 +9,16 @@
 
 <title>Ausencias barberos</title>
 
-<link rel="stylesheet" href="/css/style.css">
+       <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/header.css">
+<link rel="stylesheet" href="/css/footer.css">
 
 </head>
 
 
 <body>
 
-
+<div th:replace="~{fragments/header :: header}"></div>
 <h1>Ausencias de barberos</h1>
 
 
@@ -127,7 +129,7 @@ Eliminar
 
 </table>
 
-
+<div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 
 </html>

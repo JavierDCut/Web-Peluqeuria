@@ -1,5 +1,7 @@
 package com.example.demo.controller.mvc;
 
+import java.security.Principal;
+
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -7,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.CheckoutDTO;
+import com.example.demo.dto.ProductoDTO;
 import com.example.demo.model.DetallePedido;
 import com.example.demo.model.FormaPago;
 import com.example.demo.model.Pedido;
@@ -113,7 +116,7 @@ public String checkout(Authentication authentication, Model model) {
 }
 @PostMapping("/checkout")
 public String confirmarCompra(@ModelAttribute CheckoutDTO checkoutDTO,
-                              Authentication authentication) {
+                              Authentication authentication, Principal principal) {
 
     Usuario usuario = usuarioRepository
             .findByEmail(authentication.getName())
@@ -123,7 +126,25 @@ public String confirmarCompra(@ModelAttribute CheckoutDTO checkoutDTO,
 
     pedidoService.finalizarCompra(pedido, checkoutDTO);
     /*emailService.enviarCorreoPedido(pedido);*/
+// 2. Disparamos el correo de confirmación de compra usando los datos reales del pedido
+    try {
+        String emailCliente = usuario.getEmail();          // Sacamos el email directo del usuario encontrado
+        String nombreCliente = usuario.getNombreCompleto(); // Usamos su nombre real de la BD en vez del email
 
+        // Mapeamos los productos del pedido. 
+        // Nota: Si un pedido tiene varios productos, puedes recorrerlos. 
+        // Suponiendo que tu entidad Pedido tiene una lista de líneas o un método para el texto:
+        String productos = "Pedido de Barbería"; // Puedes cambiar esto por: pedido.getProductosAsTexto() si lo tienes
+        
+        double total = pedido.getTotal(); // Sacamos el total real calculado del pedido
+        String numeroPedido = pedido.getId().toString(); // ¡El ID del pedido real como número de pedido!
+
+        // Llamamos a tu servicio de email
+        emailService.enviarCorreoConfirmacionCompra(emailCliente, nombreCliente, productos, total, numeroPedido);
+        
+    } catch (Exception e) {
+        System.out.println("Error al enviar el correo de la compra: " + e.getMessage());
+    }
     if (checkoutDTO.getFormaPago() == FormaPago.BIZUM) {
         return "redirect:/bizum-instrucciones/" + pedido.getId();
     }

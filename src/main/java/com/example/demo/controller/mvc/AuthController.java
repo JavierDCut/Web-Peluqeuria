@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import com.example.demo.dto.UsuarioDTO;
 import com.example.demo.model.Usuario;
 import com.example.demo.repository.UsuarioRepository;
+import com.example.demo.service.EmailService;
 import com.example.demo.service.UsuarioService;
 
 import lombok.AllArgsConstructor;
@@ -17,7 +18,7 @@ import lombok.AllArgsConstructor;
 public class AuthController {
 
     // Inyección de dependencias
-
+    private final EmailService emailService;
     private final UsuarioService usuarioService;
 private final UsuarioRepository usuarioRepository;
   
@@ -65,6 +66,14 @@ public String nombreUsuario(Authentication authentication) {
     @PostMapping("/register")
     public String guardarUsuarioRegistrado(@ModelAttribute UsuarioDTO usuario) {
         usuarioService.registrarNuevoUsuario(usuario);
+        // 3. ¡Disparamos el correo justo después de guardarlo!
+        try {
+            emailService.enviarCorreoBienvenida(usuario.getEmail(), usuario.getNombreCompleto());
+        } catch (Exception e) {
+            // Ponemos un try-catch para que si el correo falla, el usuario 
+            // se registre igual y la web no se rompa.
+            System.out.println("Error al enviar el correo: " + e.getMessage());
+        }
         return "redirect:/iniciarSesion";
 
     }
