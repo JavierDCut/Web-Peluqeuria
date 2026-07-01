@@ -4,6 +4,7 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Promociones - Elite Barber</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
@@ -30,8 +31,7 @@
     <div class="producto"
          th:each="producto : ${productos}">
 
-        <img th:src="@{/img/{imagen}(imagen=${producto.imagen})}">
-
+       <img th:src="@{/img/{nombre}(nombre=${producto.imagen})}" alt="Foto del producto" class="img-producto-catalogo">
         <div class="contenido">
 
             <h3 th:text="${producto.nombre}"></h3>

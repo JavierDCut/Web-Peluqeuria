@@ -24,4 +24,9 @@ public class Usuario {
     private String password;
 
     private String rol;
+
+    private String resetPasswordToken;
+private java.time.LocalDateTime tokenExpiration;
+
+
 }

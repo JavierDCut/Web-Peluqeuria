@@ -1,6 +1,7 @@
 package com.example.demo.controller.mvc;
 
 import com.example.demo.model.Reserva;
+import com.example.demo.repository.ReservaRepository;
 import com.example.demo.service.BarberoService;
 import com.example.demo.service.ReservaService;
 import lombok.AllArgsConstructor;
@@ -9,6 +10,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,11 +25,21 @@ public class AdminReservaController {
 
     private final ReservaService reservaService;
     private final BarberoService barberoService;
+    private final ReservaRepository reservaRepository;
 
     @GetMapping("/admin/reservas")
-    public String reservas(Model model) {
-
-        model.addAttribute("reservas", reservaService.obtenerTodas());
+    public String reservas(@RequestParam(value = "fecha", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,
+             Model model) {
+                List<Reserva> listaReservas;
+// Si el administrador ha seleccionado una fecha, filtramos en MySQL
+        if (fecha != null) {
+            listaReservas = reservaRepository.findByFecha(fecha);
+            model.addAttribute("fechaSeleccionada", fecha); // Lo devolvemos para que se quede marcado en el input calendar
+        } else {
+            // Si no, cargamos todo el histórico completo
+            listaReservas = reservaRepository.findAll();
+        }
+     model.addAttribute("reservas", listaReservas);
 
         return "admin/reservas";
     }

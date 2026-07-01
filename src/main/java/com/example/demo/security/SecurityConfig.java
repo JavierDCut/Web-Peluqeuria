@@ -38,6 +38,8 @@ public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Excepti
         "/js/**"
     ).permitAll()
 
+            .requestMatchers("/olvido-password/**").permitAll()
+            .requestMatchers("/restablecer-password/**").permitAll()
     .requestMatchers("/admin/**").hasRole("ADMIN")
     .requestMatchers("/carrito/**", "/checkout", "/bizum-instrucciones/**").hasRole("USER")
     .requestMatchers("/reservas/**").hasRole("USER")

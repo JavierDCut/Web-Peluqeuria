@@ -134,7 +134,7 @@ public String confirmarCompra(@ModelAttribute CheckoutDTO checkoutDTO,
         // Mapeamos los productos del pedido. 
         // Nota: Si un pedido tiene varios productos, puedes recorrerlos. 
         // Suponiendo que tu entidad Pedido tiene una lista de líneas o un método para el texto:
-        String productos = "Pedido de Barbería"; // Puedes cambiar esto por: pedido.getProductosAsTexto() si lo tienes
+        String productos = pedido.getDireccionEnvio(); // Puedes cambiar esto por: pedido.getProductosAsTexto() si lo tienes
         
         double total = pedido.getTotal(); // Sacamos el total real calculado del pedido
         String numeroPedido = pedido.getId().toString(); // ¡El ID del pedido real como número de pedido!

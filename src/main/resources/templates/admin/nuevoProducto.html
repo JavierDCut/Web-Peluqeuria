@@ -93,7 +93,7 @@
 
     <form th:action="@{/admin/productos}"
           th:object="${producto}"
-          method="post">
+          method="post" enctype="multipart/form-data">
 
         <input type="text"
                th:field="*{nombre}"
@@ -113,10 +113,10 @@
                th:field="*{stock}"
                placeholder="Stock">
 
-        <input type="text"
-               th:field="*{imagen}"
-               placeholder="Nombre de la imagen">
-
+        <div class="campo-file">
+            <label for="imagenFile" class="label-file">Seleccionar imagen del producto:</label>
+            <input type="file" id="imagenFile" name="imagenFile" accept="image/*" required>
+        </div>
       <select th:field="*{categoriaId}">
     <option th:each="categoria : ${categorias}"
             th:value="${categoria.id}"

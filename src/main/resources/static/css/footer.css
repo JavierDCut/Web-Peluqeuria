@@ -5,33 +5,72 @@
 footer{
     background:black;
     color:white;
-    margin-top:80px;
-    padding:40px 80px;
+    margin-top: 50px; /* Reducido un poco para móvil */
+    padding: 40px 20px; /* Padding pequeño a los lados para pantallas táctiles */
+}
+
+@media (min-width: 768px) {
+    footer {
+        margin-top: 80px;
+        padding: 40px 80px; /* Recupera el diseño original en pantallas grandes */
+    }
 }
 
 .footer-contenido{
     display:flex;
-    justify-content:space-between;
-    align-items:center;
-    flex-wrap:wrap;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px; /* Espacio de seguridad por si los bloques se posicionan uno arriba de otro */
+}
+
+/* Bloques internos del footer (Contacto y Redes) */
+.footer-contacto, 
+.footer-redes {
+    width: 100%; /* En móviles ocupan todo el ancho y se apilan */
+    text-align: center; /* Centrado estético en móviles */
+}
+
+@media (min-width: 768px) {
+    .footer-contacto, 
+    .footer-redes {
+        width: auto; /* En PC recuperan su tamaño natural */
+        text-align: left; /* Alineado a la izquierda original */
+    }
 }
 
 .footer-contacto h3,
 .footer-redes h3{
     color:#00c853;
     margin-bottom:15px;
+    font-size: 22px;
 }
 
 .footer-contacto p{
-    font-size:18px;
+    font-size:16px; /* Ajustado para que quepa bien en una sola línea en móviles */
+}
+
+@media (min-width: 768px) {
+    .footer-contacto p {
+        font-size: 18px;
+    }
 }
 
 .footer-redes a{
     color:white;
     text-decoration:none;
-    margin-right:20px;
+    margin-right: 10px;
+    margin-left: 10px; /* Margen simétrico para que los iconos queden bien centrados en móvil */
     font-size:18px;
     transition:0.3s;
+    display: inline-block; /* Evita problemas de clics sobrepuestos */
+}
+
+@media (min-width: 768px) {
+    .footer-redes a {
+        margin-right: 20px;
+        margin-left: 0; /* En PC vuelven a alinearse a la izquierda */
+    }
 }
 
 .footer-redes a:hover{
@@ -44,4 +83,5 @@ footer{
     border-top:1px solid #333;
     padding-top:20px;
     color:#aaa;
+    font-size: 14px;
 }

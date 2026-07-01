@@ -7,9 +7,16 @@ import com.example.demo.service.ProductoService;
 
 import lombok.AllArgsConstructor;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.UUID;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @Controller
 @AllArgsConstructor
@@ -17,6 +24,10 @@ public class ProductoController {
 
     private final ProductoService productoService;
     private final CategoriaRepository categoriaRepository;
+
+    // Definimos dónde se guardarán las imágenes dentro de tu proyecto
+// Se guardará en una carpeta "uploads" fuera del código, en la raíz del proyecto
+private final String RUTA_IMAGENES = Paths.get("uploads").toAbsolutePath().toString();
 
     @GetMapping("/admin/productos")
     public String listarProductos(Model model) {
@@ -31,12 +42,33 @@ public class ProductoController {
         return "admin/nuevoProducto";
     }
 
-    @PostMapping("/admin/productos")
-    public String guardarProducto(@ModelAttribute ProductoDTO productoDTO) {
-        productoService.guardarProducto(productoDTO);
-        return "redirect:/admin/productos";
-    }
+   @PostMapping("/admin/productos")
+public String guardarProducto(@ModelAttribute("producto") ProductoDTO productoDTO, 
+                              @RequestParam("imagenFile") MultipartFile imagenFile) {
+    
+    if (!imagenFile.isEmpty()) {
+        try {
+            Path directorioPath = Paths.get(RUTA_IMAGENES);
+            if (!Files.exists(directorioPath)) {
+                Files.createDirectories(directorioPath);
+            }
 
+            String nombreOriginal = imagenFile.getOriginalFilename().replaceAll("\\s+", "_");
+            String nombreUnico = UUID.randomUUID().toString() + "_" + nombreOriginal;
+            
+            // Guardamos físicamente en la carpeta externa 'uploads'
+            Path rutaCompleta = directorioPath.resolve(nombreUnico);
+            Files.write(rutaCompleta, imagenFile.getBytes());
+
+            productoDTO.setImagen(nombreUnico);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    productoService.guardarProducto(productoDTO);
+    return "redirect:/admin/productos";
+}
     @GetMapping("/admin/productos/editar/{id}")
     public String mostrarFormularioEditar(@PathVariable Long id, Model model) {
 

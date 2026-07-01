@@ -11,6 +11,7 @@
 
 body{
     background:#ececec;
+    overflow-x: hidden; /* Evita cualquier desborde horizontal residual */
 }
 
 /* =========================
@@ -19,31 +20,59 @@ body{
 
 header{
     background:black;
-    height:110px;
+    min-height:110px;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:0 60px;
+    padding:20px 30px; /* Ajustado para dar más aire en pantallas chicas */
+    flex-wrap: wrap;   /* Permite que el menú baje si no hay espacio */
+    gap: 20px;
 }
 
 header h1{
     color:white;
-    font-size:42px;
+    font-size:32px; /* Reducido ligeramente para evitar saltos de línea feos */
     font-family:'Cinzel',serif;
     letter-spacing:4px;
 }
 
+@media (min-width: 768px) {
+    header h1 {
+        font-size: 42px;
+    }
+    header {
+        padding: 0 60px;
+    }
+}
+
 /* Menú de navegación */
+
+nav {
+    display: flex;
+    flex-wrap: wrap; /* Si hay muchos enlaces en móvil, bajan ordenadamente */
+    gap: 15px;
+    align-items: center;
+}
 
 nav a{
     color:white;
     text-decoration:none;
-    margin-left:20px;
-    padding:12px 22px;
+    margin-left: 0; /* Quitamos margen fijo */
+    padding:10px 18px;
     border:2px solid #00c853;
     border-radius:30px;
     transition:0.3s;
     font-weight:bold;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    nav a {
+        font-size: 16px;
+        padding:12px 22px;
+        margin-left:20px;
+    }
 }
 
 nav a:hover{
@@ -55,9 +84,20 @@ nav a:hover{
 
 .bienvenido{
     color:white;
-    font-size:18px;
+    font-size:16px;
     font-weight:bold;
-    margin-right:20px;
+    margin-right:0;
+    width: 100%; /* Ocupa su propia línea si está en móvil */
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .bienvenido {
+        width: auto;
+        font-size:18px;
+        margin-right:20px;
+        text-align: left;
+    }
 }
 
 .bienvenido b{
@@ -71,30 +111,55 @@ nav a:hover{
 .bienvenida{
     background:white;
     text-align:center;
-    padding:50px 20px;
+    padding:40px 20px;
 }
 
 .bienvenida h2{
-    font-size:40px;
+    font-size:30px;
     color:#111;
     margin-bottom:15px;
     font-family:'Cinzel', serif;
 }
 
 .bienvenida p{
-    font-size:18px;
+    font-size:16px;
     color:#666;
-    margin-bottom:40px;
+    margin-bottom:30px;
+}
+
+@media (min-width: 768px) {
+    .bienvenida {
+        padding:50px 20px;
+    }
+    .bienvenida h2 {
+        font-size:40px;
+    }
+    .bienvenida p {
+        font-size:18px;
+    }
 }
 
 /* Tarjetas superiores: ropa, accesorios, promociones y ofertas */
 
 .destacados{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns: repeat(1, 1fr); /* 📱 1 columna en móvil */
     gap:25px;
-    width:95%;
+    width:90%;
     margin:auto;
+}
+
+@media (min-width: 576px) {
+    .destacados {
+        grid-template-columns: repeat(2, 1fr); /* 🥞 2 columnas en tablets */
+    }
+}
+
+@media (min-width: 992px) {
+    .destacados {
+        grid-template-columns:repeat(4,1fr); /* 💻 4 columnas en PC */
+        width:95%;
+    }
 }
 
 .destacado{
@@ -132,11 +197,11 @@ nav a:hover{
 
 .titulo{
     text-align:center;
-    padding:50px 20px 20px;
+    padding:40px 20px 10px;
 }
 
 .titulo h2{
-    font-size:42px;
+    font-size:32px;
     font-family:'Cinzel',serif;
     color:#111;
 }
@@ -144,7 +209,19 @@ nav a:hover{
 .titulo p{
     margin-top:10px;
     color:#666;
-    font-size:18px;
+    font-size:16px;
+}
+
+@media (min-width: 768px) {
+    .titulo {
+        padding:50px 20px 20px;
+    }
+    .titulo h2 {
+        font-size:42px;
+    }
+    .titulo p {
+        font-size:18px;
+    }
 }
 
 /* =========================
@@ -154,19 +231,27 @@ nav a:hover{
 main{
     display:flex;
     justify-content:center;
-    gap:40px;
+    gap:25px; /* Reducido un poco para aprovechar espacio */
     flex-wrap:wrap;
-    padding:40px 60px 80px;
+    padding:20px 15px 60px; /* Menos margen en los filos de pantallas táctiles */
+}
+
+@media (min-width: 768px) {
+    main {
+        gap:40px;
+        padding:40px 60px 80px;
+    }
 }
 
 /* =========================
    TARJETAS DE SERVICIOS
-   Página principal: cortes
 ========================= */
 
 .servicio{
-    width:520px;
-    height:580px;
+    width: 100%;       /* 📱 Ocupa el ancho disponible del móvil */
+    max-width: 520px;  /* 💻 Nunca supera su tamaño original en PC */
+    height: auto;      /* 🌟 Cambiado a auto para que el contenido no se desborde abajo */
+    min-height: 520px;
     background:white;
     border-radius:20px;
     box-shadow:0px 10px 20px rgba(0,0,0,0.25);
@@ -175,15 +260,16 @@ main{
     align-items:center;
     overflow:hidden;
     transition:0.3s;
+    padding-bottom: 20px;
 }
 
 .servicio:hover{
-    transform:translateY(-10px) scale(1.03);
+    transform:translateY(-10px) scale(1.02);
 }
 
 .servicio img{
     width:100%;
-    height:400px;
+    height:350px; /* Reducido un pelín de 400px para equilibrar en móviles */
     object-fit:cover;
 }
 
@@ -196,27 +282,29 @@ main{
 
 /* =========================
    TARJETAS DE PRODUCTOS
-   Ropa y accesorios
 ========================= */
 
 .producto{
-    width:420px;
-    height:600px;
+    width: 100%;
+    max-width: 420px;
+    height: auto; /* Evita roturas si el texto descriptivo es largo */
+    min-height: 580px;
     background:white;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 10px 20px rgba(0,0,0,.25);
     transition:.3s;
     text-align:center;
+    padding-bottom: 20px;
 }
 
 .producto:hover{
-    transform:translateY(-10px) scale(1.03);
+    transform:translateY(-10px) scale(1.02);
 }
 
 .producto img{
     width:100%;
-    height:320px;
+    height:300px;
     object-fit:cover;
 }
 
@@ -231,12 +319,14 @@ main{
 ========================= */
 
 .promo{
-    width:380px;
+    width: 100%;
+    max-width: 380px;
     background:white;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 10px 20px rgba(0,0,0,.25);
     transition:.3s;
+    padding-bottom: 15px;
 }
 
 .promo:hover{
@@ -245,7 +335,7 @@ main{
 
 .promo img{
     width:100%;
-    height:260px;
+    height:240px;
     object-fit:cover;
 }
 
@@ -254,22 +344,24 @@ main{
 ========================= */
 
 .oferta{
-    width:360px;
+    width: 100%;
+    max-width: 360px;
     background:white;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 10px 20px rgba(0,0,0,.25);
     transition:.3s;
     text-align:center;
+    padding-bottom: 15px;
 }
 
 .oferta:hover{
-    transform:translateY(-10px) scale(1.03);
+    transform:translateY(-10px) scale(1.02);
 }
 
 .oferta img{
     width:100%;
-    height:280px;
+    height:260px;
     object-fit:cover;
 }
 
@@ -278,24 +370,25 @@ main{
 ========================= */
 
 .contenido{
-    padding:25px;
+    padding:20px; /* Un poco más compacto para ganar espacio vertical */
     text-align:center;
 }
 
 .contenido h3{
-    font-size:26px;
+    font-size:24px;
     margin-bottom:10px;
 }
 
 .descripcion{
     color:#555;
     margin-bottom:20px;
+    font-size: 14px;
 }
 
 /* Precio normal */
 
 .precio{
-    font-size:35px;
+    font-size:32px;
     color:#00c853;
     font-weight:bold;
     margin-top:10px;
@@ -306,14 +399,14 @@ main{
 .antes{
     color:red;
     text-decoration:line-through;
-    font-size:20px;
+    font-size:18px;
 }
 
 /* Precio rebajado */
 
 .ahora{
     color:#00c853;
-    font-size:34px;
+    font-size:32px;
     font-weight:bold;
     margin:10px 0;
 }
@@ -330,12 +423,15 @@ main{
     border-radius:30px;
     font-weight:bold;
     transition:.3s;
+    width: 85%; /* 📱 Hace el botón más cómodo de pulsar en teléfonos */
+    max-width: 240px;
 }
 
 .boton:hover{
     background:black;
     color:white;
 }
+
 .agotado{
     display:inline-block;
     margin-top:15px;
@@ -344,9 +440,12 @@ main{
     color:white;
     border-radius:30px;
     font-weight:bold;
+    width: 85%;
+    max-width: 240px;
 }
+
 .stock{
     margin-top:10px;
     color:#666;
-    font-size:15px;
+    font-size:14px;
 }

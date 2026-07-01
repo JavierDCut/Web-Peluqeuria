@@ -2,11 +2,12 @@
     <h1>ELITE BARBER</h1>
 
     <nav>
+       <span sec:authorize="isAuthenticated()" class="bienvenido">
+    Bienvenido <b th:text="${nombre}"></b>
+</span>
         <a href="/home">Inicio</a>
 
-        <span sec:authorize="isAuthenticated()" class="bienvenido">
-            Bienvenido, <b th:text="${nombre}"></b>
-        </span>
+      
 <a sec:authorize="hasRole('ADMIN')" href="/admin">
     👑 Admin
 </a>
@@ -14,9 +15,11 @@
         <a sec:authorize="isAuthenticated()" href="/carrito">🛒 Carrito</a>
         <a sec:authorize="isAuthenticated()" href="/mis-pedidos">📦 Mis pedidos</a>
             <a sec:authorize="isAuthenticated()" href="/mis-reservas">📅 Mis reservas</a>
+            <a sec:authorize="isAuthenticated()"th:href="@{/perfil}" >Mi Perfil 👤</a>
         <a sec:authorize="isAuthenticated()" href="/logout">Cerrar sesión</a>
 
         <a sec:authorize="isAnonymous()" href="/register">Registrarse</a>
         <a sec:authorize="isAnonymous()" href="/iniciarSesion">Iniciar sesión</a>
+        
     </nav>
 </header>

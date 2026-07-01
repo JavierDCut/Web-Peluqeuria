@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opiniones - La Barbería</title>
+    <link th:href="@{/css/opiniones.css}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+<div class="opiniones-container">
+    
+    <header class="opiniones-header">
+        <span class="opiniones-subtitle">Reseñas de Clientes</span>
+        <h1 class="opiniones-title">¿Qué opinan de nuestro servicio?</h1>
+        <div class="opiniones-decorator"></div>
+    </header>
+
+    <div sec:authorize="isAuthenticated()" class="opiniones-form-card">
+        <h3 class="form-box-title">
+            Déjanos tu opinión, <span sec:authentication="name">Usuario</span>
+        </h3>
+        
+        <form th:action="@{/opiniones/guardar}" th:object="${nuevaResena}" method="post" class="form-flex">
+            
+            <div class="form-input-group">
+                <label class="form-label">¿Cómo valorarías tu experiencia?</label>
+                <select th:field="*{puntuacion}" required class="select-premium">
+                    <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+                    <option value="4">⭐⭐⭐⭐ (Muy bueno)</option>
+                    <option value="3">⭐⭐⭐ (Bueno)</option>
+                    <option value="2">⭐⭐ (Regular)</option>
+                    <option value="1">⭐ (Malo)</option>
+                </select>
+            </div>
+            
+            <div class="form-input-group">
+                <label class="form-label">Tu comentario</label>
+                <textarea th:field="*{comentario}" rows="4" required class="textarea-premium"
+                          placeholder="Cuéntanos qué tal te ha quedado el degradado, la barba o la atención..."></textarea>
+            </div>
+
+            <div class="form-submit-row">
+                <button type="submit" class="btn-gold-submit">Publicar opinión</button>
+            </div>
+        </form>
+    </div>
+
+    <div sec:authorize="!isAuthenticated()" class="opiniones-anon-card">
+        <p class="anon-text">Para dejar una opinión sobre nuestros cortes y barberos, necesitas tener una cuenta.</p>
+        <div class="anon-actions">
+            <a th:href="@{/login}" class="btn-action-gold">Iniciar Sesión</a>
+            <a th:href="@{/registro}" class="btn-action-outline">Registrarse</a>
+        </div>
+    </div>
+
+    <section class="opiniones-list-section">
+        <h2 class="section-title-flex">
+            <span>Opiniones de la Comunidad</span>
+            <span th:text="${#lists.size(listaOpiniones)}" class="counter-badge">0</span>
+        </h2>
+        
+        <div th:if="${#lists.isEmpty(listaOpiniones)}" class="opiniones-empty-state">
+            <p>Aún no hay opiniones. ¡Sé el primero en valorar la barbería!</p>
+        </div>
+        
+        <div class="opiniones-vertical-list">
+            <div th:each="opi : ${listaOpiniones}" class="opinion-single-card">
+                
+                <div class="opinion-card-top">
+                    <div class="author-meta">
+                        <h4 th:text="${opi.usuario.nombreCompleto}" class="author-name">Nombre Cliente</h4>
+                        <span th:text="${opi.fecha}" class="opinion-date-text">2026-07-01</span>
+                    </div>
+                    
+                    <div class="stars-container-badge">
+                        <span th:if="${opi.puntuacion == 5}">⭐⭐⭐⭐⭐</span>
+                        <span th:if="${opi.puntuacion == 4}">⭐⭐⭐⭐</span>
+                        <span th:if="${opi.puntuacion == 3}">⭐⭐⭐</span>
+                        <span th:if="${opi.puntuacion == 2}">⭐⭐</span>
+                        <span th:if="${opi.puntuacion == 1}">⭐</span>
+                    </div>
+                </div>
+                
+                <p th:text="${'“' + opi.comentario + '”'}" class="opinion-body-text">
+                    Aquí va el texto de la reseña...
+                </p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

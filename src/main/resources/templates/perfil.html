@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+  <link rel="stylesheet" href= "/css/header.css">
+   <link rel="stylesheet" href= "/css/footer.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+     <div th:replace="~{fragments/header :: header}"></div>
+    <div class="perfil-container">
+    
+    <header class="perfil-header">
+        <span class="perfil-subtitle">Mi Cuenta</span>
+        <h1 class="perfil-title">Gestiona tu Perfil</h1>
+        <div class="perfil-decorator"></div>
+    </header>
+
+    <div th:if="${param.exito}" class="alerta-exito">
+        ¡Tu perfil ha sido actualizado correctamente!
+    </div>
+
+    <div th:if="${errorPassword}" class="alerta-error" th:text="${errorPassword}">
+        Error de contraseña.
+    </div>
+
+    <div class="perfil-card">
+        <form th:action="@{/perfil/actualizar}" th:object="${usuario}" method="post" class="form-flex">
+            
+            <div class="form-input-group">
+                <label class="form-label">Nombre Completo</label>
+                <input type="text" th:field="*{nombreCompleto}" required class="input-premium">
+            </div>
+            
+            <div class="form-input-group">
+                <label class="form-label">Correo Electrónico</label>
+                <input type="email" th:field="*{email}" required class="input-premium">
+                <small class="input-help">Nota: Si cambias tu correo, tendrás que iniciar sesión de nuevo.</small>
+            </div>
+            
+            <hr style="border: 0; border-top: 1px solid #27272a; margin: 1rem 0;">
+
+            <div class="form-input-group">
+                <label class="form-label">Contraseña Actual</label>
+                <input type="password" name="oldPassword" class="input-premium" placeholder="Introduce tu contraseña actual para cambiarla">
+            </div>
+            
+            <div class="form-input-group">
+                <label class="form-label">Nueva Contraseña</label>
+                <input type="password" name="nuevaPassword" class="input-premium" placeholder="Introduce la nueva contraseña">
+            </div>
+
+            <div class="form-submit-row">
+                <button type="submit" class="btn-gold-submit">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+</div>
+</body>
+</html>

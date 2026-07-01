@@ -13,7 +13,24 @@
 <body>
 
 <div th:replace="~{fragments/header :: header}"></div>
-
+<section class="filtros-container">
+    <form th:action="@{/admin/reservas}" method="get" class="form-filtro-fecha">
+        
+        <label for="fechaFiltro" class="label-filtro">Filtrar por día:</label>
+        
+        <input type="date" 
+       id="fechaFiltro" 
+       name="fecha" 
+       th:value="${fechaSeleccionada}" 
+       class="input-fecha-premium"
+       onkeydown="return false"
+       onclick="this.showPicker()">
+        <button type="submit" class="btn-filtrar-submit">Filtrar</button>
+        
+        <a th:if="${fechaSeleccionada != null}" th:href="@{/admin/reservas}" class="btn-limpiar-filtro">Ver todas</a>
+        
+    </form>
+</section>
 <section class="titulo">
     <h2>Administración de reservas</h2>
     <p>Gestiona todas las citas de Elite Barber.</p>
